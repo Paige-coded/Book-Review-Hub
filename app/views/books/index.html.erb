@@ -112,7 +112,19 @@
             <div>
               <h2 class="fancy text-lg font-bold mb-1" style="color: #ffd700;"><%= book.title %></h2>
               <p class="text-sm mb-2" style="color: #c9a84c;">by <%= book.author %></p>
-              <span class="text-xs tracking-widest uppercase" style="color: #5c3d1e;"><%= pluralize(book.reviews.count, "review") %></span>
+              <div class="flex items-center gap-2">
+            <div class="flex">
+               <% book.average_rating.floor.times do %>
+                  <span style="color: #ffd700;">★</span>
+               <% end %>
+               <% (5 - book.average_rating.floor).times do %>
+                   <span style="color: #3d2810;">★</span>
+                 <% end %>
+  </div>
+  <span class="text-xs" style="color: #5c3d1e;">
+    <%= book.average_rating %> · <%= pluralize(book.reviews.count, "review") %>
+  </span>
+</div>
             </div>
           </div>
         <% end %>

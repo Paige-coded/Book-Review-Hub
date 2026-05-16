@@ -22,7 +22,20 @@
       <div>
         <p class="text-xs tracking-widest uppercase mb-2" style="color: #8a6f3d;">Featured Title</p>
         <h1 class="fancy text-4xl font-bold mb-2 leading-tight" style="color: #ffd700;"><%= @book.title %></h1>
-        <p class="text-lg mb-4" style="color: #c9a84c;">by <%= @book.author %></p>
+        <p class="text-lg mb-2" style="color: #c9a84c;">by <%= @book.author %></p>
+    <div class="flex items-center gap-2 mb-4">
+      <div class="flex">
+    <% @book.average_rating.floor.times do %>
+      <span style="color: #ffd700;">★</span>
+    <% end %>
+    <% (5 - @book.average_rating.floor).times do %>
+      <span style="color: #3d2810;">★</span>
+    <% end %>
+  </div>
+  <span class="text-xs tracking-widest" style="color: #8a6f3d;">
+    <%= @book.average_rating %> out of 5 · <%= pluralize(@book.reviews.count, "review") %>
+  </span>
+</div>
         <div class="w-16 h-px mb-4" style="background: linear-gradient(90deg, #b8860b, transparent);"></div>
         <% if @book.description.present? %>
           <p class="text-sm leading-relaxed" style="color: #8a6f3d;"><%= @book.description %></p>
