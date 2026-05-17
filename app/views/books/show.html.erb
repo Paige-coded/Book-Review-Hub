@@ -101,7 +101,10 @@
               style: "color: #5c3d1e; background: transparent; border: none; cursor: pointer;" %>
            <% end %>
           </div>
-          <p class="text-sm leading-relaxed" style="color: #c9a84c;"><%= review.body %></p>
+          <p class="text-sm leading-relaxed mb-3" style="color: #c9a84c;"><%= review.body %></p>
+          <p class="text-xs tracking-widest uppercase" style="color: #5c3d1e;">
+          <%= review.user.email %>
+          </p>
         </div>
       <% end %>
     </div>
