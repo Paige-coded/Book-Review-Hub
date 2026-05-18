@@ -2,6 +2,7 @@ class BooksController < ApplicationController
   before_action :authenticate_user!, except: [:index, :show]
   def index
     @books = Book.all
+    @query = params[:query]
   end
 
   def show
